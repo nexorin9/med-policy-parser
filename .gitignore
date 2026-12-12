@@ -1,0 +1,47 @@
+# ----- Python -----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# ----- Virtual env -----
+venv/
+.venv/
+env/
+ENV/
+
+# ----- Test / type / lint caches -----
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+
+# ----- Build artifacts -----
+dist/
+build/
+*.egg-info/
+.eggs/
+.tox/
+
+# ----- Runtime data / logs / temp -----
+data/
+logs/
+tmp/
+*.log
+*.tmp
+*.temp
+
+# ----- Editor / OS noise -----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ----- Round metadata (not part of the shipped product) -----
+score.json
+
+# qrcode.jpg MUST stay (公众号二维码)
+!qrcode.jpg

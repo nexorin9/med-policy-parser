@@ -1,0 +1,20 @@
+[project]
+name = "med-policy-parser"
+version = "0.1.0"
+description = "医保办政策文件条款抽取与对照系统（FastAPI + SSE 常驻服务）"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

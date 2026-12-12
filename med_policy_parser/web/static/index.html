@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>医保政策条款抽取与对照台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>医保政策条款抽取与对照台</h1>
+      <p class="subtitle">医保办经办上传 PDF · 主管点确认落库 · 全程审计可追溯</p>
+    </div>
+    <div class="topbar-meta">
+      <span class="meta-chip" id="server-status">服务在跑</span>
+      <span class="meta-chip meta-chip-muted" id="user-hint">经办默认无确认权限</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左栏：拖拽上传 + 当前状态徽章 + 关键操作按钮 -->
+    <section class="col col-left">
+      <div id="upload-zone" class="upload-zone" tabindex="0" aria-label="拖拽 PDF 文件以开始抽取">
+        <div class="upload-inner">
+          <div class="upload-icon" aria-hidden="true">PDF</div>
+          <p class="upload-title">拖拽 1 个 PDF 到此处</p>
+          <p class="upload-sub">大小不超过 <span id="max-size-hint">50 MB</span></p>
+          <button type="button" id="pick-file-btn" class="btn btn-secondary">或选择文件</button>
+          <input type="file" id="file-input" accept="application/pdf" hidden />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>当前状态</h2>
+        <div class="state-row">
+          <span id="state-badge" class="badge badge-state badge-state-empty">未上传</span>
+          <span id="state-pdf-hash" class="hash" title="点击复制"></span>
+        </div>
+        <ol class="state-timeline" id="state-timeline">
+          <li data-state="uploaded">上传</li>
+          <li data-state="layouted">版面拆解</li>
+          <li data-state="extracted">条款抽取</li>
+          <li data-state="mapped">三键绑定</li>
+          <li data-state="awaiting_confirm">待主管确认</li>
+          <li data-state="applied">已落库</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>操作</h2>
+        <label class="form-row">
+          <span>模板</span>
+          <select id="template-select" aria-label="模板选择">
+            <option value="settlement_field">结算清单字段</option>
+            <option value="catalog_adjustment">目录调整</option>
+            <option value="violation_negative">违规负面清单</option>
+          </select>
+        </label>
+        <label class="form-row">
+          <span>确认人</span>
+          <input type="text" id="confirm-user-input" placeholder="医保办主管工号 / 姓名" autocomplete="off" />
+        </label>
+        <div class="action-row">
+          <button type="button" id="upload-btn" class="btn btn-primary" disabled>上传抽取</button>
+          <button type="button" id="confirm-btn" class="btn btn-danger" disabled>主管点确认落库</button>
+          <button type="button" id="sql-toggle-btn" class="btn btn-ghost" disabled>展开 SQL 预览</button>
+          <button type="button" id="export-csv-btn" class="btn btn-ghost">导出审计 CSV</button>
+          <button type="button" id="export-jsonl-btn" class="btn btn-ghost">导出审计 JSONL</button>
+        </div>
+        <p class="hint" id="action-hint">先拖拽 PDF 到上方区域。</p>
+      </div>
+    </section>
+
+    <!-- 中栏：三栏对照表（条款 ↔ 病组 ↔ HIS 规则） -->
+    <section class="col col-mid">
+      <div class="card">
+        <h2>条款 ↔ 病组 ↔ HIS 规则 三栏对照</h2>
+        <p class="muted" id="tri-link-empty">尚未抽取，等待上传完成后展示。</p>
+        <div class="table-scroll">
+          <table id="tri-link-table" class="tri-table" hidden>
+            <thead>
+              <tr>
+                <th>条款号</th>
+                <th>生效日期</th>
+                <th>适用范围</th>
+                <th>病组编码</th>
+                <th>分组器版本</th>
+                <th>HIS 规则码</th>
+                <th>HIS 目标表</th>
+              </tr>
+            </thead>
+            <tbody id="tri-link-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右栏：SQL 草稿预览 + 实时事件日志 -->
+    <section class="col col-right">
+      <div class="card" id="sql-preview-card" hidden>
+        <h2>SQL 草稿预览</h2>
+        <p class="muted">仅展示，不写库。确认人点确认后才会按此 SQL 触发 HIS 写库。</p>
+        <pre class="code-block" id="sql-preview"></pre>
+      </div>
+
+      <div class="card">
+        <h2>实时事件</h2>
+        <ul id="event-log" class="event-log"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>仅做条款抽取与对照 · 不做诊断 / 治疗建议 · 不读不写患者可识别明细</span>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

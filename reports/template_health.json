@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-10-15T03:49:02.382239+00:00",
+  "templates_dir": "D:\\RUNS\\Agent-CFRS3\\projects\\round_010_20261015_071530\\med-policy-parser\\templates",
+  "dictionaries_dir": "D:\\RUNS\\Agent-CFRS3\\projects\\round_010_20261015_071530\\domain\\dictionaries",
+  "groupers_dir": "D:\\RUNS\\Agent-CFRS3\\projects\\round_010_20261015_071530\\domain\\groupers",
+  "current_template_version": null,
+  "current_dict_version": null,
+  "current_grouper_version": null,
+  "is_in_sync": false,
+  "diffs": [
+    {
+      "resource": "templates",
+      "declared": "",
+      "expected": "directory exists with frontmatter version",
+      "action": "MISSING"
+    },
+    {
+      "resource": "dictionaries",
+      "declared": "",
+      "expected": "directory exists with frontmatter version",
+      "action": "MISSING"
+    },
+    {
+      "resource": "groupers",
+      "declared": "",
+      "expected": "directory exists with frontmatter version",
+      "action": "MISSING"
+    }
+  ]
+}
